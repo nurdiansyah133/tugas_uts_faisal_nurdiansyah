@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faisal Nurdiansyah – Editor & Konten Kreator Clip Film</title>
+  <meta name="description" content="Portofolio Faisal Nurdiansyah, mahasiswa Teknik Informatika dan kreator clip film nontonfilms_.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: rgba(24, 24, 27, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .glass:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .contact-btn {
+      background: rgba(24, 24, 27, 0.72);
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .contact-btn:hover {
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -8px rgba(255, 255, 255, 0.35);
+    }
+
+    .contact-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .panel {
+      background: #101013;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pill-active {
+      background: #f4f4f5;
+      color: #09090b;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-primary {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -8px rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .photo {
+      background: radial-gradient(circle at 30% 20%, #3f3f46, #18181b 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #52525b;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-card:hover .photo img {
+      transform: scale(1.04);
+    }
+
+    /* Animasi masuk awal Hero */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-anim {
+      opacity: 0;
+      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    /* Animasi scroll reveal untuk section & elemen */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animasi transisi saat ganti tab */
+    @keyframes tabEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .tab-enter {
+      animation: tabEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Kartu tergantung interaktif (mengikuti kursor & tarikan) */
+    .swing-wrap {
+      position: relative;
+      height: 300px;
+      width: 260px;
+      display: flex;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .anchor-dot {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      border-radius: 9999px;
+      background: #a1a1aa;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .lanyard {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 2px;
+      height: 36px;
+      margin-left: -1px;
+      background: linear-gradient(to bottom, rgba(161, 161, 170, 0.9), rgba(161, 161, 170, 0.35));
+      transform-origin: 50% 0%;
+      pointer-events: none;
+    }
+
+    .swing {
+      position: absolute;
+      top: 44px;
+      left: 50%;
+      width: 156px;
+      height: 204px;
+      margin-left: -78px;
+      transform-origin: 50% -34px;
+      cursor: grab;
+      touch-action: none;
+      will-change: transform;
+    }
+
+    .swing:active {
+      cursor: grabbing;
+    }
+
+    /* Carousel 3D */
+    #stage {
+      perspective: 1200px;
+      height: 430px;
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    .c3 {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: min(68%, 430px);
+      height: 100%;
+      margin-left: calc(min(68%, 430px) / -2);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
+      cursor: pointer;
+      transform-style: preserve-3d;
+    }
+
+    .skill-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, background-color 0.28s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.24);
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-anim,
+      .tab-enter {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .c3,
+      .btn-primary,
+      .glass,
+      .contact-btn,
+      .skill-card,
+      .photo img {
+        transition: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi melayang -->
+  <header class="fixed top-4 inset-x-0 z-40 flex justify-center px-4 hero-anim" style="--delay: 60ms">
+    <nav id="nav" class="glass backdrop-blur rounded-full p-1 flex items-center gap-1 text-sm" aria-label="Navigasi utama">
+      <a href="#beranda" class="px-4 py-2 rounded-full">Beranda</a>
+      <a href="#tentang" class="px-4 py-2 rounded-full">Tentang</a>
+      <a href="#karya" class="px-4 py-2 rounded-full">Karya</a>
+      <a href="#kontak" class="px-4 py-2 rounded-full">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5">
+
+    <!-- HERO -->
+    <section id="beranda" class="min-h-screen flex items-center pt-24 pb-10">
+      <div class="grid md:grid-cols-[300px_1fr] gap-10 items-center w-full">
+        <div class="hero-card hero-anim relative aspect-[4/5] rounded-3xl overflow-hidden photo border border-white/10 max-w-[300px] mx-auto md:mx-0 w-full shadow-2xl" style="--delay: 120ms">
+          <img src="images/Faisal.jpg" alt="Foto Faisal Nurdiansyah" onerror="this.remove()">
+          <span class="absolute text-7xl select-none opacity-60" aria-hidden="true">F</span>
+          <div class="absolute inset-x-0 bottom-0 z-10 p-4 bg-gradient-to-t from-black/90 via-black/55 to-transparent">
+            <p class="font-bold text-lg leading-tight text-white">Faisal<br>Nurdiansyah</p>
+            <div class="flex gap-1.5 mt-2 text-[11px] font-medium text-white">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white">Editor</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white">Kreator</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="hero-anim text-zinc-500 text-sm mb-3" style="--delay: 180ms">NIM 55201124028 · Teknik Informatika</p>
+          <h1 class="hero-anim text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.02]" style="--delay: 240ms">
+            Faisal<br>Nurdiansyah
+          </h1>
+          <p class="hero-anim mt-4 text-xl md:text-2xl font-semibold text-zinc-300" style="--delay: 300ms">
+            Editor dan Konten Kreator Clip Film
+          </p>
+          <p class="hero-anim mt-4 text-zinc-400 max-w-lg leading-relaxed" style="--delay: 360ms">
+            Mahasiswa Teknik Informatika yang mengelola nontonfilms_, akun clip film dengan lebih dari 289 ribu pengikut di empat platform.
+          </p>
+          <div class="hero-anim mt-7 flex flex-wrap gap-3" style="--delay: 420ms">
+            <a href="#karya" class="btn-primary bg-white text-black font-semibold px-5 py-3 rounded-full text-sm">
+              Lihat karya
+            </a>
+            <a href="#kontak" class="glass px-5 py-3 rounded-full text-sm hover:-translate-y-0.5">
+              Hubungi saya
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang" class="py-16">
+      <div class="reveal panel rounded-3xl p-6 md:p-10 grid md:grid-cols-[1fr_260px] gap-8 items-start">
+        <div class="reveal" style="--delay: 100ms">
+          <p class="text-zinc-500 text-sm mb-3">Tentang</p>
+          <p class="text-lg md:text-xl text-zinc-300 leading-relaxed">
+            Saya mengedit clip dari film pilihan dan membagikannya lewat nontonfilms_. Latar belakang Teknik Informatika membantu saya memahami platform, cara kerja algoritmanya, dan cara mengelola banyak akun sekaligus.
+          </p>
+          <a href="#karya" class="btn-primary inline-block mt-6 bg-white text-black font-semibold px-5 py-2.5 rounded-full text-sm">
+            Lihat karya
+          </a>
+        </div>
+
+        <div class="reveal flex justify-center" style="--delay: 180ms">
+          <div id="swingWrap" class="swing-wrap" title="Gerakkan kursor atau tarik kartu ke kiri/kanan">
+            <div class="anchor-dot"></div>
+            <div id="lanyard" class="lanyard"></div>
+            <div id="swingCard" class="swing rounded-2xl overflow-hidden photo border border-white/15 shadow-xl">
+              <img src="images/Faisal.jpg" alt="" onerror="this.remove()">
+              <span class="absolute text-5xl opacity-60 pointer-events-none" aria-hidden="true">F</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal md:col-span-2 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden text-center" style="--delay: 240ms">
+          <div class="bg-[#101013] py-6 transition-colors duration-300 hover:bg-zinc-900/70">
+            <p class="text-3xl font-extrabold" data-count="289" data-suf="K+">0</p>
+            <p class="text-xs text-zinc-500 mt-1">Total pengikut</p>
+          </div>
+          <div class="bg-[#101013] py-6 transition-colors duration-300 hover:bg-zinc-900/70">
+            <p class="text-3xl font-extrabold" data-count="4">0</p>
+            <p class="text-xs text-zinc-500 mt-1">Platform aktif</p>
+          </div>
+          <div class="bg-[#101013] py-6 transition-colors duration-300 hover:bg-zinc-900/70">
+            <p class="text-3xl font-extrabold" data-count="148" data-suf="K">0</p>
+            <p class="text-xs text-zinc-500 mt-1">Pengikut TikTok</p>
+          </div>
+          <div class="bg-[#101013] py-6 transition-colors duration-300 hover:bg-zinc-900/70">
+            <p class="text-3xl font-extrabold" data-count="118" data-suf="K">0</p>
+            <p class="text-xs text-zinc-500 mt-1">Pengikut Instagram</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KARYA -->
+    <section id="karya" class="py-16 text-center">
+      <div class="reveal">
+        <p class="text-zinc-500 text-sm mb-2">Karya</p>
+        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight">Showcase Portofolio</h2>
+        <p class="text-zinc-400 mt-3">Platform tempat clip saya tayang, dan keahlian di balik clip itu.</p>
+
+        <div id="tabs" class="inline-flex glass rounded-full p-1 mt-7 text-sm" role="tablist" aria-label="Kategori karya">
+          <button type="button" role="tab" data-tab="platform" aria-selected="true" class="px-4 py-1.5 rounded-full pill-active">
+            Platform
+          </button>
+          <button type="button" role="tab" data-tab="keahlian" aria-selected="false" class="px-4 py-1.5 rounded-full">
+            Keahlian
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal panel rounded-3xl mt-6 p-5 md:p-8 overflow-hidden" style="--delay: 140ms">
+        <div id="tab-platform" role="tabpanel" class="tab-enter">
+          <div id="stage" aria-live="polite"></div>
+          <div class="flex justify-center gap-3 mt-6">
+            <button type="button" id="prev" class="glass rounded-full w-10 h-10 hover:-translate-y-0.5 active:scale-95" aria-label="Sebelumnya">←</button>
+            <button type="button" id="next" class="glass rounded-full w-10 h-10 hover:-translate-y-0.5 active:scale-95" aria-label="Berikutnya">→</button>
+          </div>
+        </div>
+
+        <div id="tab-keahlian" role="tabpanel" class="hidden">
+          <div id="skills" class="grid grid-cols-2 md:grid-cols-3 gap-3 text-left"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="py-16">
+      <div class="reveal panel rounded-3xl p-8 md:p-12 text-center">
+        <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight">
+          Open Endorse &amp; Kerja Sama.<br>Ayo ngobrol.
+        </h2>
+        <p class="text-zinc-400 mt-4">Terbuka untuk endorse brand, kerja sama konten @nontonfilms_, dan editing video.</p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3 text-sm font-medium">
+          <a class="contact-btn px-6 py-3 rounded-full" href="https://www.instagram.com/nontonfilms_" target="_blank" rel="noopener">
+            DM Instagram
+          </a>
+          <a class="contact-btn px-6 py-3 rounded-full" href="https://www.tiktok.com/@nontonfilms_" target="_blank" rel="noopener">
+            TikTok
+          </a>
+          <a class="contact-btn px-6 py-3 rounded-full" href="https://www.threads.net/@nontonfilms_" target="_blank" rel="noopener">
+            Threads
+          </a>
+          <a class="contact-btn px-6 py-3 rounded-full" href="https://www.facebook.com/" target="_blank" rel="noopener">
+            Facebook
+          </a>
+        </div>
+      </div>
+      <p class="reveal text-center text-zinc-600 text-xs mt-8" style="--delay: 120ms">© 2026 Faisal Nurdiansyah</p>
+    </section>
+
+  </main>
+
+  <script>
+    const platforms = [
+      {
+        n: 'TikTok',
+        f: '148K',
+        t: 'Video pendek clip film',
+        u: 'https://www.tiktok.com/@nontonfilms_',
+        img: 'images/TikTok.png'
+      },
+      {
+        n: 'Instagram',
+        f: '118K',
+        t: 'Reels dan postingan clip',
+        u: 'https://www.instagram.com/nontonfilms_',
+        img: 'images/Instagram.png'
+      },
+      {
+        n: 'Threads',
+        f: '18,4K',
+        t: 'Diskusi dan cuplikan film',
+        u: 'https://www.threads.net/@nontonfilms_',
+        img: 'images/Threads.png'
+      },
+      {
+        n: 'Facebook',
+        f: '5,5K',
+        t: 'Berbagi clip ke komunitas',
+        u: 'https://www.facebook.com/share/1PyHh1Sede/',
+        img: 'images/Facebook.png'
+      }
+    ];
+
+    const skills = [
+      ['ED', 'Editing video'],
+      ['CL', 'Kurasi clip film'],
+      ['KT', 'Konten kreator'],
+      ['SM', 'Kelola sosial media'],
+      ['IF', 'Teknik Informatika'],
+      ['AN', 'Analisis audiens']
+    ];
+
+    // Fisika kartu gantung mengikuti arah kursor ke kiri/kanan & tarikan
+    const swingWrap = document.getElementById('swingWrap');
+    const swingCard = document.getElementById('swingCard');
+    const lanyard = document.getElementById('lanyard');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (swingWrap && swingCard && !reducedMotion) {
+      let angle = 0;
+      let offsetX = 0;
+      let angularVel = 0;
+      let velX = 0;
+      let dragging = false;
+      let pointerInside = false;
+      let targetAngle = 0;
+      let targetShiftX = 0;
+      let lastClientX = 0;
+      let lastTime = 0;
+
+      function computeTargets(clientX) {
+        const rect = swingWrap.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const delta = clientX - centerX;
+        const norm = Math.max(-1.2, Math.min(1.2, delta / (rect.width * 0.5)));
+        return {
+          deg: norm * 22,
+          shift: norm * 24
+        };
+      }
+
+      function renderCard(deg, shift) {
+        swingCard.style.transform = `translateX(${shift.toFixed(2)}px) rotate(${deg.toFixed(2)}deg)`;
+        if (lanyard) {
+          lanyard.style.transform = `rotate(${(deg * 0.45).toFixed(2)}deg)`;
+        }
+      }
+
+      function updateFromPointer(clientX, isDrag) {
+        const now = performance.now();
+        const dt = Math.max(now - lastTime, 8);
+        const stepDx = clientX - lastClientX;
+        const t = computeTargets(clientX);
+
+        targetAngle = t.deg;
+        targetShiftX = t.shift;
+
+        const impulse = (stepDx / dt) * (isDrag ? 1.8 : 0.75);
+        angularVel += impulse * 0.45;
+        velX += impulse * 0.5;
+
+        lastClientX = clientX;
+        lastTime = now;
+      }
+
+      swingCard.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        pointerInside = true;
+        swingCard.setPointerCapture(e.pointerId);
+        lastClientX = e.clientX;
+        lastTime = performance.now();
+        updateFromPointer(e.clientX, true);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging && !pointerInside) return;
+        updateFromPointer(e.clientX, dragging);
+      });
+
+      swingWrap.addEventListener('pointerenter', (e) => {
+        pointerInside = true;
+        lastClientX = e.clientX;
+        lastTime = performance.now();
+        updateFromPointer(e.clientX, false);
+      });
+
+      swingWrap.addEventListener('pointerleave', () => {
+        if (!dragging) {
+          pointerInside = false;
+          targetAngle = 0;
+          targetShiftX = 0;
+        }
+      });
+
+      function stopDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        if (e && swingCard.hasPointerCapture(e.pointerId)) {
+          swingCard.releasePointerCapture(e.pointerId);
+        }
+        angularVel += -angle * 0.16;
+        velX += -offsetX * 0.14;
+        if (!pointerInside) {
+          targetAngle = 0;
+          targetShiftX = 0;
+        }
+      }
+
+      window.addEventListener('pointerup', stopDrag);
+      window.addEventListener('pointercancel', stopDrag);
+
+      let prevFrame = performance.now();
+      function stepSpring(now) {
+        const dt = Math.min((now - prevFrame) / 16.67, 2);
+        prevFrame = now;
+
+        const k = dragging ? 0.24 : pointerInside ? 0.14 : 0.08;
+        const damp = dragging ? 0.82 : pointerInside ? 0.86 : 0.9;
+
+        angularVel = (angularVel + (targetAngle - angle) * k * dt) * Math.pow(damp, dt);
+        velX = (velX + (targetShiftX - offsetX) * k * dt) * Math.pow(damp, dt);
+
+        angle += angularVel * dt;
+        offsetX += velX * dt;
+
+        renderCard(angle, offsetX);
+        requestAnimationFrame(stepSpring);
+      }
+
+      requestAnimationFrame(stepSpring);
+    }
+
+    // Carousel 3D Platform
+    const stage = document.getElementById('stage');
+    let cur = 0;
+
+    platforms.forEach((p, i) => {
+      const a = document.createElement('a');
+      a.className = 'c3 rounded-2xl p-5 text-left flex flex-col justify-between border border-white/10 bg-gradient-to-br from-zinc-800 to-zinc-950 shadow-2xl overflow-hidden';
+      a.href = p.u;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML = `
+        <p class="text-zinc-400 text-xs">@nontonfilms_</p>
+        <div class="my-2.5 h-48 w-full rounded-xl overflow-hidden bg-black/50 border border-white/10 flex items-center justify-center">
+          <img src="${p.img}" alt="Cuplikan ${p.n} @nontonfilms_" class="max-w-full max-h-full w-auto h-auto object-contain" onerror="this.parentElement.style.display='none'">
+        </div>
+        <div>
+          <p class="text-4xl font-extrabold leading-none">${p.f}</p>
+          <p class="text-lg font-bold mt-1.5">${p.n}</p>
+          <p class="text-zinc-400 text-xs mt-0.5">${p.t}</p>
+        </div>
+      `;
+      a.addEventListener('click', (e) => {
+        if (i !== cur) {
+          e.preventDefault();
+          cur = i;
+          layout();
+        }
+      });
+      stage.appendChild(a);
+    });
+
+    function layout() {
+      [...stage.children].forEach((el, i) => {
+        const d = i - cur;
+        const ad = Math.abs(d);
+        el.style.transform = `translateX(${d * 58}%) rotateY(${-d * 40}deg) scale(${1 - ad * 0.12})`;
+        el.style.zIndex = 10 - ad;
+        el.style.opacity = ad > 2 ? 0 : 1 - ad * 0.3;
+        el.style.filter = ad ? 'brightness(0.55)' : 'none';
+        el.style.pointerEvents = ad > 2 ? 'none' : 'auto';
+      });
+    }
+
+    const go = (n) => {
+      cur = (cur + n + platforms.length) % platforms.length;
+      layout();
+    };
+
+    document.getElementById('prev').addEventListener('click', () => go(-1));
+    document.getElementById('next').addEventListener('click', () => go(1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === 'ArrowRight') go(1);
+    });
+
+    let sx = null;
+    stage.addEventListener('pointerdown', (e) => {
+      sx = e.clientX;
+    });
+    stage.addEventListener('pointerup', (e) => {
+      if (sx !== null && Math.abs(e.clientX - sx) > 50) {
+        go(e.clientX < sx ? 1 : -1);
+      }
+      sx = null;
+    });
+
+    layout();
+
+    // Render Keahlian dengan efek hover
+    document.getElementById('skills').innerHTML = skills
+      .map(
+        ([code, label]) => `
+          <div class="skill-card rounded-2xl border border-white/10 bg-black/30 p-6 text-center">
+            <p class="text-4xl font-extrabold">${code}</p>
+            <p class="text-xs text-zinc-500 mt-2">${label}</p>
+          </div>
+        `
+      )
+      .join('');
+
+    // Tab Switcher dengan animasi masuk panel
+    const tabButtons = [...document.querySelectorAll('#tabs button')];
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.dataset.tab;
+        tabButtons.forEach((x) => {
+          const isActive = x === btn;
+          x.classList.toggle('pill-active', isActive);
+          x.setAttribute('aria-selected', String(isActive));
+        });
+
+        ['platform', 'keahlian'].forEach((name) => {
+          const panel = document.getElementById(`tab-${name}`);
+          const show = name === targetTab;
+          panel.classList.toggle('hidden', !show);
+          panel.classList.remove('tab-enter');
+          if (show) {
+            void panel.offsetWidth;
+            panel.classList.add('tab-enter');
+          }
+        });
+      });
+    });
+
+    // Animasi scroll reveal
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Animasi hitung naik
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          counterObserver.unobserve(entry.target);
+
+          const el = entry.target;
+          const end = Number(el.dataset.count);
+          const suf = el.dataset.suf || '';
+          const t0 = performance.now();
+
+          function step(now) {
+            const p = Math.min((now - t0) / 1200, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(end * eased) + (p === 1 ? suf : '');
+            if (p < 1) requestAnimationFrame(step);
+          }
+
+          requestAnimationFrame(step);
+        });
+      },
+      { threshold: 0.6 }
+    );
+
+    document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
+
+    // Penanda menu navigasi aktif saat scroll
+    const navLinks = [...document.querySelectorAll('#nav a')];
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((link) => {
+              link.classList.toggle('pill-active', link.getAttribute('href') === `#${entry.target.id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+
+    document.querySelectorAll('main section').forEach((sec) => sectionObserver.observe(sec));
+  </script>
+</body>
+</html>
